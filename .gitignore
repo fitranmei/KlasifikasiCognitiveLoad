@@ -1,0 +1,14 @@
+# Lingkungan dan cache
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+
+# Data dan identitas partisipan, jangan pernah diunggah
+sessions/
+codearrange-web/logs/
+analysis_sessions/participant_aliases.json
+analysis_sessions/dataset_fusion/output/
+
+# Hasil eksekusi ulang model memuat ID partisipan
+model/outputs/

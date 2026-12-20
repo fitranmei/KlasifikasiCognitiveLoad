@@ -1,0 +1,92 @@
+{
+  "three_class": {
+    "recall_Zero": 0.8333333333333334,
+    "precision_Zero": 0.7352941176470589,
+    "f1_Zero": 0.78125,
+    "n_Zero": 30,
+    "recall_NonOverload": 0.7766990291262136,
+    "precision_NonOverload": 0.8163265306122449,
+    "f1_NonOverload": 0.7960199004975125,
+    "n_NonOverload": 103,
+    "recall_Overload": 0.34782608695652173,
+    "precision_Overload": 0.3333333333333333,
+    "f1_Overload": 0.3404255319148936,
+    "n_Overload": 23,
+    "macro_f1": 0.6392318108041354,
+    "balanced_accuracy_3c": 0.6526194831386896,
+    "accuracy": 0.7243589743589743,
+    "units": 156
+  },
+  "majority": {
+    "recall_Zero": 0.0,
+    "precision_Zero": 0.0,
+    "f1_Zero": 0.0,
+    "n_Zero": 30,
+    "recall_NonOverload": 1.0,
+    "precision_NonOverload": 0.6602564102564102,
+    "f1_NonOverload": 0.7953667953667954,
+    "n_NonOverload": 103,
+    "recall_Overload": 0.0,
+    "precision_Overload": 0.0,
+    "f1_Overload": 0.0,
+    "n_Overload": 23,
+    "macro_f1": 0.26512226512226517,
+    "balanced_accuracy_3c": 0.3333333333333333,
+    "accuracy": 0.6602564102564102,
+    "units": 156
+  },
+  "ci_three_class": {
+    "macro_f1": {
+      "lo": 0.5680230372950495,
+      "hi": 0.7058454517025898
+    },
+    "recall_Zero": {
+      "lo": 0.696969696969697,
+      "hi": 0.9629629629629629
+    },
+    "recall_NonOverload": {
+      "lo": 0.6700957984827854,
+      "hi": 0.8725490196078431
+    },
+    "recall_Overload": {
+      "lo": 0.15785361842105264,
+      "hi": 0.5714285714285714
+    }
+  },
+  "stage1": {
+    "auc": 0.8938946464049831,
+    "auc_ci": {
+      "lo": 0.8418012705705411,
+      "hi": 0.9518488174415922
+    },
+    "recall_zero_window": 0.803030303030303,
+    "false_zero_window": 0.10572947430596574
+  },
+  "stage2": {
+    "episodes": 126,
+    "participants": 17,
+    "positives": 23,
+    "majority_accuracy": 0.8174603174603174,
+    "auc": 0.7285774588433938,
+    "pr_auc": 0.347265324350928,
+    "balanced_accuracy": 0.6251582946390882,
+    "accuracy": 0.746031746031746,
+    "recall": 0.43478260869565216,
+    "false_alarm_rate": 0.18446601941747573,
+    "precision": 0.3448275862068966,
+    "recall_at_fa25": 0.5217391304347826,
+    "within_person_auc": 0.6503102453102454,
+    "within_person_people": 10,
+    "within_person_pair_concordance": 0.6730769230769231,
+    "within_person_pairs": 104,
+    "tp": 10,
+    "fp": 19,
+    "fn": 13,
+    "tn": 84,
+    "auc_ci": {
+      "lo": 0.6244120138141135,
+      "hi": 0.8190605073938406
+    }
+  },
+  "task_routed_zero": 9
+}

@@ -1,0 +1,58 @@
+{
+  "id": "even_step_loop",
+  "title": "Bilangan Genap dengan Langkah Dua",
+  "type": "loops",
+  "mode": "arrange",
+  "description": "Cetak bilangan genap dari 2 sampai 8 dengan penambahan dua pada setiap langkah. Setelah loop, cetak Done.",
+  "lines": [
+    {
+      "id": 1,
+      "code": "public class EvenStepLoop {"
+    },
+    {
+      "id": 2,
+      "code": "    public static void main(String[] args) {"
+    },
+    {
+      "id": 3,
+      "code": "        int limit = 8;"
+    },
+    {
+      "id": 4,
+      "code": "        for (int value = 2; value <= limit; value += 2) {"
+    },
+    {
+      "id": 5,
+      "code": "            System.out.println(value);"
+    },
+    {
+      "id": 6,
+      "code": "        }"
+    },
+    {
+      "id": 7,
+      "code": "        System.out.println(\"Done\");"
+    },
+    {
+      "id": 8,
+      "code": "    }"
+    },
+    {
+      "id": 9,
+      "code": "}"
+    }
+  ],
+  "solutions": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  ]
+}

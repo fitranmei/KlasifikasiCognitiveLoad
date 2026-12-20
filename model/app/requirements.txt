@@ -1,0 +1,5 @@
+altair==6.2.2
+numpy==2.2.6
+pandas==2.3.3
+pytest==9.2.0
+streamlit==1.65.0

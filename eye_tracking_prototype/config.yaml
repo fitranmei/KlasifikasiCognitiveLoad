@@ -1,0 +1,246 @@
+# config.yaml — Eye Tracking Prototype Configuration
+# Edit values here to tune the prototype without touching any code.
+
+# Manual screen coordinate dimensions in pixels (independent of webcam resolution).
+# Match the monitor used for fullscreen calibration; restart after editing.
+screen:
+  width: 2880
+  height: 1800
+
+# ─────────────────────────────────────────────
+# Webcam settings
+# ─────────────────────────────────────────────
+webcam:
+  device_index: 1 # 0 = default webcam; try 1 for external cam
+  fps_target: 60 # Target FPS: 30 or 60
+  backend: auto # auto uses DirectShow on Windows; alternatives: dshow, msmf, any
+  fourcc: MJPG # verified ~60 FPS; reapplied after resolution/FPS if driver resets it
+  buffer_size: null # optional request; some backends do not support it
+  width: 640
+  height: 480
+  inference_width: 320 # lower-resolution copy used only for MediaPipe inference
+  inference_height: 240
+  flip_horizontal: true # Mirror camera feed so movement matches screen
+  async_capture: true # Enable multithreaded capture buffer for high FPS
+
+# Display is intentionally slower than gaze processing so OpenCV UI cannot
+# throttle MediaPipe. Tracking still runs at the maximum unique-frame rate.
+display:
+  refresh_fps: 15
+  show_grid: false # Start tracking with the grid hidden; press G to toggle
+  camera_preview_scale: 0.75 # 640x480 capture -> 480x360 preview
+  camera_always_on_top: true # Keep the camera visible over other applications
+
+performance:
+  latest_frame_only: true
+
+# ─────────────────────────────────────────────
+# Grid settings
+# ─────────────────────────────────────────────
+grid:
+  rows: 3
+  cols: 3
+
+  # Section label for each cell [row][col]
+  # Use null for untracked / outside IDE cells
+  section_map:
+    - ["sidebar", "main_file", "ai_agent"]
+    - ["sidebar", "main_file", "second_file"]
+    - ["terminal", "terminal", "terminal"]
+
+  # Colours for each section in the grid overlay (BGR format)
+  section_colors:
+    sidebar: [200, 100, 50] # blue-ish
+    main_file: [50, 180, 50] # green
+    ai_agent: [180, 50, 180] # purple
+    second_file: [180, 180, 50] # cyan-ish
+    terminal: [50, 140, 200] # orange-ish
+
+# ─────────────────────────────────────────────
+# Gaze Boundary & Padding Settings (off-screen detection)
+# ─────────────────────────────────────────────
+gaze_boundary:
+  enabled: true
+  padding_x: 0.05 # visualization-only frame outside the black screen representation
+  padding_y: 0.05 # never removes pixels from logical on-screen classification
+  off_screen_label: "off_screen"
+
+# ─────────────────────────────────────────────
+# Smoothing filter
+# Options: "ema" | "kalman" | "median" | "none"
+# ─────────────────────────────────────────────
+filter:
+  type: "ema" # <── change this to switch filter
+
+  # EMA — Exponential Moving Average
+  # Low latency, slight jitter. Good default for 30/60 fps.
+  # alpha: 0.1 = very smooth, 0.9 = very responsive
+  ema_alpha: 0.2
+
+  # Adaptive EMA — velocity-sensitive alpha adjustment
+  # When enabled, ema_alpha above acts as the mid-range default only.
+  # Low velocity (stable dwell):        low_v_alpha  → heavy smoothing
+  # High velocity (intentional saccade): high_v_alpha → fast follow
+  adaptive_ema: true
+  adaptive_ema_low_v_alpha: 0.12        # Heavy smooth during stable fixation
+  adaptive_ema_high_v_alpha: 0.70       # Fast follow during intentional saccade
+  adaptive_ema_saccade_threshold_px: 80 # reference-frame displacement; converted to px/sec
+  reference_fps: 40 # alpha and legacy velocity threshold reference, independent of actual FPS
+  reset_gap_seconds: 0.30 # reset filter after a prolonged tracking gap
+  jump_guard_px: 250 # large discontinuities require short confirmation
+  jump_guard_speed_px_sec: 12000
+  jump_confirm_seconds: 0.035
+
+  # Kalman — best accuracy, adds ~20–30ms latency
+  # Requires: pip install filterpy
+  kalman_process_noise: 0.1
+  kalman_measurement_noise: 4.0
+
+  # Median — robust to blink spikes, good for unstable lighting
+  # median_window: number of frames to median over
+  median_window: 5
+
+# ─────────────────────────────────────────────
+# Dwell time & Metrics
+# ─────────────────────────────────────────────
+dwell:
+  threshold_ms: 300 # min ms before gaze counts as intentional
+
+metrics:
+  transition_window_sec: 5.0 # rolling window for gaze transition rate
+
+eye_state:
+  fixation_radius_px: 50.0
+  fixation_frames: 6
+
+# ─────────────────────────────────────────────
+# Blink Detection & Counting
+# ─────────────────────────────────────────────
+blink:
+  enabled: true
+  ear_threshold: 0.20        # Eye Aspect Ratio threshold below which eye is considered closed
+  min_blink_frames: 1        # Minimum consecutive frames for a valid blink
+  max_blink_frames: 10       # Maximum consecutive frames (longer = prolonged closure/squinting)
+
+# ─────────────────────────────────────────────
+# Head Positioning Gate (Phase 0)
+# ─────────────────────────────────────────────
+head_positioning:
+  enabled: false # false: kalibrasi mata tanpa gate/validasi pose kepala
+  fullscreen: true
+  guide_height_ratio: 0.55 # Session UI permits a comfortable, bounded 0.45 - 0.65.
+  guide_width_to_height: 0.66 # Session UI permits 0.58 - 0.78; this is a distance/fit guide.
+  target_face_width_ratio: 0.20  # Comfortable normal seating distance (~50-70cm)
+  target_center_x_ratio: 0.5        # Center horizontally on screen
+  target_center_y_ratio: 0.50       # Session UI permits a small 0.47 - 0.53 vertical adjustment.
+  max_outside_ratio: 1.12           # Allow landmarks slightly outside the oval
+  min_vertical_fill_ratio: 0.65     # Minimum forehead/chin reach inside the oval
+  min_horizontal_fill_ratio: 0.30   # Minimum cheek reach inside the oval
+  center_tolerance_ratio: 0.25      # Allowed face-center offset within the oval
+  alignment_tolerance_ratio: 0.20  # legacy; use center_tolerance_ratio for the gate
+  size_tolerance_ratio: 0.35       # legacy; use max_outside_ratio and fill ratios
+  max_yaw_deg: 12.0                # Straight-ahead pose required before gaze calibration
+  max_pitch_deg: 12.0              # Straight-ahead pose required before gaze calibration
+  stability_frames_required: 4     # legacy; stability_seconds now controls the gate
+  invalid_grace_frames: 8          # legacy; invalid_grace_seconds now controls the gate
+  countdown_seconds: 5             # Valid hold time; brief invalid intervals pause it
+  smoothing_seconds: 0.12
+  stability_seconds: 0.50 # measured raw pose/position stability window
+  invalid_grace_seconds: 0.35 # brief invalid intervals pause countdown; longer ones reset it
+  hysteresis_ratio: 0.08 # extra exit tolerance after entering the valid zone
+  stable_angle_range_deg: 3.0 # max pitch/yaw/roll P10-P90 range over stability window
+  stable_position_range: 0.08 # max anchor P10-P90 range relative to oval radii
+
+# ─────────────────────────────────────────────
+# Head Pose Monitoring (Phase 3)
+# ─────────────────────────────────────────────
+head_pose:
+  max_calib_yaw_deg: 8.0
+  max_calib_pitch_deg: 6.0
+  tracking_warn_yaw_deg: 15.0
+  tracking_warn_pitch_deg: 12.0
+  show_text_warning: true  # Displays "⚠ Head pose shifted" text on screen
+
+# ─────────────────────────────────────────────
+# Calibration & Gaze Mapping
+# ─────────────────────────────────────────────
+calibration:
+  layout_mode: "3x3" # Nine targets: four corners, four side midpoints, center
+  n_samples_per_point: 20 # frames to collect per calibration dot
+  move_delay_sec: 1.5 # 1.5s fixation delay to allow eyes to settle smoothly (was 0.8s)
+  target_margin: 0.0 # Minimum inset is automatically dot_radius + 2 px so dots remain whole
+  dot_radius: 20 # pixels
+  dot_color_bgr: [0, 0, 255] # red dot
+  stability_threshold: 0.020 # STABLE threshold
+  stability_required_frames: 6 # frames gaze must remain still before collecting (was 4)
+  mapping_method: "rbf" # Options: "rbf" (Bounded Thin-Plate Spline) | "hybrid" | "polynomial" | "affine"
+  rbf_kernel: "thin_plate_spline"
+  rbf_smoothing: 0.005 # Balanced regularization for smooth, uniform horizontal sensitivity
+  output_clamp: true # Prevents gaze coordinate from leaving screen bounds
+  smooth_pursuit_enabled: false # OPT-IN (default off for speed)
+  point_timeout_sec: 12.0 # retry a point if valid samples cannot be collected in time
+  max_sample_std: 0.040 # RELAXED
+  outlier_mad_scale: 3.5 # robust per-point sample outlier rejection
+  min_feature_span_x: 0.015 # RELAXED
+  min_feature_span_y: 0.010 # RELAXED
+  min_quality: 0.15 # RELAXED (ensures valid calibration runs are accepted)
+
+  # Dot animation settings
+  dot_pulse_animation: true     # Shrink-pulse dot during move delay
+  dot_crosshair_on_lock: true   # Show crosshair inner dot when gaze is stable
+
+# ─────────────────────────────────────────────
+# Post-Calibration Validation (Phase 4)
+# ─────────────────────────────────────────────
+validation:
+  enabled: true
+  failure_strategy: "retry_validation_only" # Options: "full_restart" | "retry_validation_only"
+  max_median_error_px: 180
+  max_p95_error_px: 350
+  max_corner_error_px: 300
+
+# Eye/landmark validity. Invalid frames are never used for calibration or gaze mapping.
+eye_validity:
+  min_ear: 0.08 # effective lower bound also includes blink.ear_threshold, for each eye
+  max_ear: 0.65 # reject implausible landmark geometry
+
+# ─────────────────────────────────────────────
+# Iris baseline (for pupil-dilation proxy)
+# ─────────────────────────────────────────────
+iris:
+  baseline_frames: 60 # legacy setting; baseline_seconds now controls collection
+  baseline_seconds: 1.5 # contiguous valid observations; invalid frames restart baseline
+  size_mode: eye_width_ratio # radius / eye width; image_radius restores legacy units
+
+# ─────────────────────────────────────────────
+# Output / data recording
+# ─────────────────────────────────────────────
+output:
+  session_dir: "./sessions"
+  csv_buffer_size: 60 # flush CSV every N frames (lower = safer, more I/O)
+  save_video: false # set true to save annotated mp4 (adds CPU + storage)
+  compact_csv_enabled: true # output fitur mata ringkas; eye_tracking.csv lengkap tetap disimpan
+  eye_crops_enabled: true # simpan crop mata per frame JPEG di folder eye_crops/ (I/O background)
+  eye_crops_mode: single # single = crop satu iris; both = crop kiri dan kanan seperti eye_tracking_facemesh.py
+  eye_crops_single_eye: left # mata yang dicrop ketika mode single: left atau right
+  eye_crops_jpeg_quality: 55 # 30..85; ukuran file lebih kecil pada nilai rendah
+  eye_crops_queue_size: 8 # antrean terbatas; frame crop dapat dilewati bila disk lambat
+
+# ─────────────────────────────────────────────
+# MediaPipe model & Landmarks
+# ─────────────────────────────────────────────
+mediapipe:
+  model_path: "./models/face_landmarker.task"
+  num_faces: 1
+  min_face_detection_confidence: 0.5
+  min_face_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+  # Landmark Indices (MediaPipe Face Mesh Standard)
+  landmarks:
+    left_iris: [468, 469, 470, 471, 472]
+    right_iris: [473, 474, 475, 476, 477]
+    left_eye_corners: [33, 133] # outer (33), inner (133)
+    right_eye_corners: [362, 263] # inner (362), outer (263)
+    left_eyelid: [159, 145, 133, 33] # top (159), bottom (145), inner (133), outer (33)
+    right_eyelid: [386, 374, 263, 362] # top (386), bottom (374), outer (263), inner (362)

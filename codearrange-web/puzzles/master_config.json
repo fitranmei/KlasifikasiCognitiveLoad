@@ -1,0 +1,34 @@
+{
+  "demo": {
+    "difficultyLevel": "practice",
+    "timeLimitMinutes": 5,
+    "showTimerUI": "on"
+  },
+  "easy-1": {
+    "difficultyLevel": "easy",
+    "showTimerUI": "off"
+  },
+  "easy-2": {
+    "difficultyLevel": "easy",
+    "showTimerUI": "off"
+  },
+  "easy-3": {
+    "difficultyLevel": "easy",
+    "showTimerUI": "off"
+  },
+  "easy-4": {
+    "difficultyLevel": "easy",
+    "showTimerUI": "off"
+  },
+  "medium": {
+    "difficultyLevel": "medium",
+    "timeLimitMinutes": 12,
+    "showTimerUI": "off"
+  },
+  "hard": {
+    "difficultyLevel": "hard",
+    "timeLimitMinutes": 15,
+    "showTimerUI": "on"
+  }
+}
+

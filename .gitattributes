@@ -1,0 +1,3 @@
+# Nilai SHA-256 paket dasbor diperiksa saat dijalankan, jadi akhir baris tidak boleh diubah Git.
+model/app/app_data/** -text
+*.task binary

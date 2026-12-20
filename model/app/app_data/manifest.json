@@ -1,0 +1,75 @@
+{
+ "schema_version": "8.1",
+ "source_run": "v8_head_stage1_20261216T173034Z_afc55ad9",
+ "source_sha256": {
+  "manifest.json": "18d7a3d7e123bf32c79114e9e1f538adc8638926d364a52d554d3c4c161f66e3",
+  "metrics.json": "e3c21154d947d4d628c3e5f28ce9a7caf7243ab1055b010b026599a07ce58bfa",
+  "confusion.csv": "e6fb7706b24b66100d04bb6c64ff2423c2fa7fe8e5bd23bfe3e1755c0c8dc980",
+  "stage1_window_scores.csv.gz": "d2873b0411ace925a1b8c93fe95f56811a947b7361abe1173324296df129c0cf",
+  "stage1_selection.csv": "7871c6f48286b2250dbd7aeb6d2d31a2ef63d098207441efdae2c6b431b49328",
+  "stage2_selection.csv": "405404559daca4217c5cface572ca2f1cf948667b6fc2fb95f526fdae6c072cd",
+  "stage2_episode_predictions.csv": "2d775ef648568cff01b1a8ab6c7804b74e97556a9eb0a1a2810c3ae4804391ef",
+  "units_three_class.csv": "850ebdbe218d99cc719720beb57eb3a15a4c332644b4b4bd48f5ba60ec35e059",
+  "shap_stage1_phi.csv.gz": "ab4b7ab4e6882f0b8aa2be2f5d334be103643f8b5c31cbe3c03314ec1a47317a",
+  "shap_stage1_x.csv.gz": "6d5690f2e747b9a3a74d013613be773ef337bf5f9b3c30541876cb0918b5dd85",
+  "shap_stage2_phi.csv.gz": "88277c6b8009972d8a1ff53385683bbb5181cf14c018e187d66f8269a9a51663",
+  "shap_stage2_x.csv.gz": "ba6e3e82c339b9c2be1c6f1d266622c37b09866912f91ad1a90ebe5fb12aba41",
+  "shap_stage1_summary.csv": "c0bd849ae8fd71bd3522d5fad37bf659be43f9a10961230a241f196945decbf8",
+  "shap_stage2_summary.csv": "f0dda1f45e4f2c484298efd599ee5b728fbbe1aa3a69b523696be157f3fe3d1b",
+  "comparison/predictions_paired.csv": "5adf73dc333da0981a7bff3ff5003b8580e2b2781bb675e750ccf507be3e1b35"
+ },
+ "source_inputs": {
+  "v4/window_15s_step_5s/good_acceptable.csv": "6c2febb856e5986e2d9f76b64c0757b3476547bdcf42ccfcff1f02a3b69c2c79",
+  "v4/window_15s_step_5s/window_assignments.csv": "aeb41a5a730548039fd40caf1bd040ecbd11099cffe209bb7d27e01159ad96be",
+  "v4/episode_ratings.csv": "9f7ab8997fe84549e222c82f4ae0c968b07e13d53464da48444d383138aef686",
+  "v2/window_15s_step_5s/all_data.csv": "3480d6c1d091af14a9f27651e8ed8fae65954fa1374eea7385678fd3abff8791"
+ },
+ "files": {
+  "confusion.csv": {
+   "sha256": "e6fb7706b24b66100d04bb6c64ff2423c2fa7fe8e5bd23bfe3e1755c0c8dc980",
+   "rows": 3
+  },
+  "metrics.json": {
+   "sha256": "3fd0be1b6d22ca92a55a0ca4ae38d21d8a24619d10bc9a6827c9da93bcd62237",
+   "rows": null
+  },
+  "participants.csv": {
+   "sha256": "9c7e087f1d422bec78c23b10685d38b4e9e5237636832adadd1878120fe3aa6b",
+   "rows": 17
+  },
+  "shap_stage1_phi.csv": {
+   "sha256": "21417e05102c73e3675bc9123f1ac57747f0b7dad27b3df884695763e22db39d",
+   "rows": 1759
+  },
+  "shap_stage1_summary.csv": {
+   "sha256": "1e26ec80d7e834cc1dfce1ce2c702209271b39082a149664e2246842f43bf4eb",
+   "rows": 22
+  },
+  "shap_stage1_x.csv": {
+   "sha256": "781bbcf219c7e338428874b7ef45821f2262fcde6feabbb4a71c6194c2e17d20",
+   "rows": 1759
+  },
+  "shap_stage2_phi.csv": {
+   "sha256": "6c112c3f088185061792eb157129720dd651fb73ddb1f4a8fdb4cb365b6d3582",
+   "rows": 126
+  },
+  "shap_stage2_summary.csv": {
+   "sha256": "dd931a849e217be7c9bd3de145267765c785274e1afaf27b36809725440dc342",
+   "rows": 19
+  },
+  "shap_stage2_x.csv": {
+   "sha256": "ad3d91bca9dfe9161c26ffd2596cf9b21a4809a97429179fd494b7cc4c1b4d43",
+   "rows": 126
+  },
+  "units.csv": {
+   "sha256": "a95128b3974b4cafde0f0af89289261c979c43addc6feede9d6abd8f615e31f4",
+   "rows": 156
+  },
+  "windows.csv": {
+   "sha256": "7e83d26d8fa02eb0b42a57a91581cd4444d6e58dacd6fc439f59884d4a914d33",
+   "rows": 1759
+  }
+ },
+ "participants": 17,
+ "pseudonym_rule": "P01–P17 menurut urutan nama asli yang sama dengan pipeline.py; tabel pemetaan tidak disimpan"
+}
