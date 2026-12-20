@@ -1,8 +1,6 @@
 # Klasifikasi Multilevel Cognitive Load pada Programmer
 
-Kode sumber skripsi **Klasifikasi *Multilevel Cognitive Load* pada *Programmer* Menggunakan *Decision Tree Ensemble* dan SHAP *Interpretability* Berbasis Fitur Mata dan *Heart Rate Variability* (HRV)**.
-
-Penulis: Fitran Husein, Teknik Informatika, Universitas Sriwijaya
+**Klasifikasi *Multilevel Cognitive Load* pada *Programmer* Menggunakan *Decision Tree Ensemble* dan SHAP *Interpretability* Berbasis Fitur Mata dan *Heart Rate Variability* (HRV)**.
 
 ## Alur sistem
 
@@ -31,11 +29,64 @@ Di dalam `dataset_fusion`, `build_dataset_v2.py` membentuk data fase sesi dan `b
 
 ## Cara menjalankan
 
-Perlu Node.js 18+ untuk CodeArrange. Perekam sensor memakai Python 3.10+, dasbor Python 3.10, sedangkan fusi dataset dan model diuji pada Python 3.14. Gunakan lingkungan Python terpisah untuk tiap bagian. Semua perintah dijalankan dari folder utama repositori.
+Perlu Node.js 18+ untuk CodeArrange. Perekam sensor memakai Python 3.10+, dasbor Python 3.10, sedangkan fusi dataset dan model diuji pada Python 3.14. Gunakan lingkungan Python terpisah untuk tiap bagian. Semua perintah dijalankan dari folder utama repositori, kecuali pada bagian simulasi model yang berpindah ke `model/app`.
 
-### Dasbor
+### Simulasi model
 
-Bagian ini dapat langsung dicoba tanpa sensor. Ikuti [panduan dasbor](model/app/README.md).
+Simulasi menampilkan cara model akhir mengambil keputusan pada 156 kejadian dari 17 partisipan uji. Skor model sudah tersimpan di `model/app/app_data`, jadi sensor, data mentah, dan pelatihan ulang tidak diperlukan.
+
+**1. Siapkan Python 3.10.** Unduh dari [python.org](https://www.python.org/downloads/) bila belum ada, lalu periksa:
+
+```powershell
+py -3.10 --version
+```
+
+**2. Unduh kode dan buka folder dasbor:**
+
+```powershell
+git clone https://github.com/fitranmei/KlasifikasiCognitiveLoad.git
+```
+
+```powershell
+cd KlasifikasiCognitiveLoad/model/app
+```
+
+Tanpa Git, pilih **Code > Download ZIP** di halaman GitHub, ekstrak, lalu buka folder `model/app` di terminal.
+
+**3. Pasang pustaka.** Cukup dilakukan sekali dan memerlukan internet:
+
+```powershell
+py -3.10 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**4. Jalankan simulasi:**
+
+```powershell
+.\Jalankan_Dasbor.cmd
+```
+
+Berkas ini juga dapat diklik dua kali dari File Explorer. Peluncur memeriksa paket data dahulu, lalu menyalakan dasbor.
+
+**5. Buka http://127.0.0.1:8508** di peramban. Biarkan terminal tetap terbuka selama simulasi dipakai. Tekan Ctrl+C di terminal untuk berhenti.
+
+**6. Coba satu kejadian:**
+
+1. Buka tab **Simulasi**, lalu pilih contoh **Overload**.
+2. Tekan **Berikutnya** untuk mengikuti keputusan model dari potongan rekaman, pengenalan jeda, penentuan beban, hingga perbandingan dengan kenyataan.
+3. Buka tab **Penjelasan model** untuk melihat fitur yang paling berpengaruh menurut TreeSHAP.
+4. Buka tab **Hasil keseluruhan** untuk melihat matriks kebingungan seluruh kejadian.
+
+Jika muncul pesan bahwa porta 8508 sudah dipakai, jalankan dengan porta lain dari folder `model/app`, lalu buka http://127.0.0.1:8510:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run app.py --server.port 8510
+```
+
+Di Linux atau macOS, buat lingkungan dengan `python3.10 -m venv .venv`, lalu ganti `.venv\Scripts\python.exe` menjadi `.venv/bin/python`. Jalankan `app.py` langsung seperti perintah di atas. Contoh kejadian lain tersedia di [panduan dasbor](model/app/README.md).
 
 ### CodeArrange
 
