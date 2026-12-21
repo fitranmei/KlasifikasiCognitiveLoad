@@ -1,14 +1,3 @@
-#!/usr/bin/env python3
-"""fuse_and_analyze.py - Multimodal Data Fusion & Cognitive Load Analysis
-
-Menggabungkan data time-series dari Eye Tracking (per-frame ~30 FPS) dan HRV Monitor
-(sliding window 25s dengan step 5s) ke dalam satu timeline terpadu, mengekstraksi
-fitur kognitif neuroergonomis, dan mengklasifikasikan Cognitive Load State programmer.
-
-Dapat dijalankan secara mandiri pada folder sesi:
-    python fuse_and_analyze.py --session-dir sessions/SESSION_NAME
-"""
-
 import argparse
 import csv
 from datetime import datetime, timedelta, timezone

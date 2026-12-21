@@ -1,12 +1,3 @@
-"""Fungsi bersama, disalin tanpa perubahan dari notebook exp01_tree_hierarchical/05_ronde3_hybrid.ipynb
-(b8_common, b8_engine._design, data & Tahap 1 batch-09, TREEc ronde 3)."""
-_DOC = """Batch 08 · komponen bersama: data V4/V2, label, transformasi, model, CV, metrik.
-
-Sebagian fungsi disalin dari `models/batch-07/exp03/experiment.py` agar referensi batch 07
-dapat direproduksi persis (ditandai "asal: batch-07 exp03"). File ini diinline ke notebook
-oleh `build_notebook.py` setiap eksperimen, dan dapat juga diimpor sebagai modul biasa.
-"""
-
 import hashlib
 import json
 import platform
@@ -28,9 +19,6 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 b8_common_loaded = True
 SEED = 42
 
-# --------------------------------------------------------------------------------------
-# Fitur (definisi batch 07)
-# --------------------------------------------------------------------------------------
 HRV2 = ["rmssd_ms", "sdnn_ms"]
 EYE7 = ["blink_rate_per_minute", "ear_left_mean", "ear_left_std", "ear_right_mean", "ear_right_std",
         "iris_size_estimate_mean", "iris_size_estimate_std"]
@@ -42,17 +30,15 @@ FEATURE_SETS = {
     "core9_head4": CORE9 + HEAD4,
     "core9_head4_base": CORE9 + HEAD4 + BASE1,
 }
-HISTORY_FEATURES = CORE9 + HEAD4  # fitur yang punya median riwayat kausal
+HISTORY_FEATURES = CORE9 + HEAD4  
 ELAPSED = "log_elapsed_active_s"
 
-# Hash input yang sama dengan batch 07 (manifest exp03); v2 dicek dengan hash LF.
 V2_ALL_LF_HASH = "acbef9a60f4114de460ee3c57ca94ff5cae0d48b67229d8b14283d173fef1355"
 
 THRESHOLD_GRID = tuple(np.round(np.linspace(0.20, 0.80, 25), 3))
 POLICIES = ("fixed_050", "youden", "recall75_min_fa", "fa_cap25_max_rec")
 PRIMARY_POLICY = "youden"
 
-# Label kebijakan resmi Batch 08
 V4_LABEL_POLICY = "v4_overload_rating_ge7_v1"
 V3_LABEL_POLICY = "v3_high_vs_rest_foldwise_v1"
 
@@ -343,9 +329,6 @@ def lr_test(base, extra, y):
     return dict(chi2=stat, p=float(chi2.sf(stat, 1)), auc_base=safe_auc(y, p0), auc_with_sensor=safe_auc(y, p1))
 
 
-# --------------------------------------------------------------------------------------
-# Ambang (asal: batch-07 exp03 `choose_thresholds_from_oof`, tanpa macro-F1)
-# --------------------------------------------------------------------------------------
 def choose_thresholds(y_true, probs):
     y_b, p_a = np.asarray(y_true, int), np.asarray(probs, float)
     chosen = {"fixed_050": 0.50}
@@ -392,7 +375,6 @@ def aggregate(window_scores, episode_ids, how):
 
 
 
-# ---- b8_engine
 def _design(fit_df, held_df, features, norm, refs, aux_block, track):
     cols = FEATURE_SETS[features]
     X_fit, X_held = global_robust(fit_df[cols].to_numpy(float), held_df[cols].to_numpy(float))
@@ -418,7 +400,6 @@ def _design(fit_df, held_df, features, norm, refs, aux_block, track):
     return np.hstack(blocks_fit), np.hstack(blocks_held)
 
 
-# ---- batch-09
 from sklearn.metrics import roc_curve
 
 UNIT_ZERO_FRACTION = 0.5          # unit diprediksi Zero bila ≥ 50% window-nya ditandai Zero
@@ -560,8 +541,12 @@ def three_class(true, pred):
     for c in CLASSES:
         tp = int(((true == c) & (pred == c)).sum())
         n_true, n_pred = int((true == c).sum()), int((pred == c).sum())
+        
+        # Recall = TP / (TP + FN) dan precision = TP / (TP + FP) untuk tiap kelas.
         rec = tp / n_true if n_true else np.nan
         prec = tp / n_pred if n_pred else 0.0
+        
+        # Persamaan II-6 (macro-F1): F1 tiap kelas dihitung di sini, lalu dirata-ratakan pada macro_f1.
         f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
         out.update({f"recall_{c}": rec, f"precision_{c}": prec, f"f1_{c}": f1, f"n_{c}": n_true})
         f1s.append(f1)

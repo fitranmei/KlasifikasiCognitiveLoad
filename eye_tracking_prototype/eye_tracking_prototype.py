@@ -305,17 +305,14 @@ class EyeTrackerApp:
         r_out = landmarks[self.cfg.right_eyelid[2]]
         r_in = landmarks[self.cfg.right_eyelid[3]]
 
+        
+        # Persamaan II-1 (EAR): jarak kelopak atas-bawah dibagi jarak kedua sudut mata.
         l_ear = math.hypot(l_top.x - l_bot.x, l_top.y - l_bot.y) / (math.hypot(l_in.x - l_out.x, l_in.y - l_out.y) + 1e-6)
         r_ear = math.hypot(r_top.x - r_bot.x, r_top.y - r_bot.y) / (math.hypot(r_in.x - r_out.x, r_in.y - r_out.y) + 1e-6)
 
         return l_ear, r_ear, (l_ear + r_ear) / 2.0
 
     def get_normalized_eye_vector(self, landmarks):
-        """Returns ((norm_x, norm_y, ear_average, ear_left, ear_right), iris_size).
-        Glasses robustness: each eye is weighted by its own iris consistency
-        (lower variance = more reliable). This prevents glare on one lens
-        from pulling the averaged gaze position off-centre.
-        """
         left_corner_outer = landmarks[self.cfg.left_eye_corners[0]]
         left_corner_inner = landmarks[self.cfg.left_eye_corners[1]]
         left_iris_pts = [landmarks[i] for i in self.cfg.left_iris_indices if i < len(landmarks)]

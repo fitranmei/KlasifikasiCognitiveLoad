@@ -1,10 +1,3 @@
-"""Pelatihan dan evaluasi klasifikasi beban kognitif dua tahap (nested LOPO).
-
-Tahap 1 memisahkan jeda (Zero Load) dari pengerjaan tugas. Tahap 2 memisahkan
-Overload dari Non-Overload. Orientasi kepala hanya dipakai pada tahap 1.
-
-    python model/pipeline.py [--dataset FOLDER] [--output FOLDER]
-"""
 import argparse
 from itertools import product
 
@@ -19,9 +12,9 @@ DATASET = HERE.parent / "analysis_sessions/dataset_fusion/output"
 ZD, S1_POLICY, S2_POLICY, N_BOOT, BG_N = "zcore", "fpr10", "fa_cap25_max_rec", 2000, 100
 S1_COLS = [f"lvl:{c}" for c in CORE9] + [f"dlt:{c}" for c in CORE9 + HEAD4]
 RAW = FEATURE_SETS["core9_head4_base"]
-ALL_NAMES = [f"lvl:{c}" for c in RAW] + [f"dlt:{c}" for c in RAW if c in HISTORY_FEATURES]
+V2_NAMES = [f"lvl:{c}" for c in RAW] + [f"dlt:{c}" for c in RAW if c in HISTORY_FEATURES]
 D_NAMES = [f"lvl:{c}" for c in CORE9 + BASE1] + [f"dlt:{c}" for c in CORE9]
-S2_KEEP = [ALL_NAMES.index(c) for c in D_NAMES]
+S2_KEEP = [V2_NAMES.index(c) for c in D_NAMES]
 INPUTS = {"lvldlt": D_NAMES.copy(),
           "dlt": [n for n in D_NAMES if n.startswith("dlt:") or n == "lvl:rmssd_baseline_ratio"]}
 UNITS = ("window", "episode")
@@ -32,7 +25,7 @@ T2_KEYS = [s1_key(c) for c in T2]
 GROUP = {**{c: "HRV" for c in HRV2 + BASE1}, **{c: "Mata" for c in EYE7}, **{c: "Kepala" for c in HEAD4}}
 
 
-# ---------------------------------------------------------------- Tahap 1
+# Tahap 1
 def s1_xy(pool, hist, fit_people, held_people):
     assert not set(fit_people) & set(held_people)
     fit = pool[pool.participant_id.isin(fit_people)]
@@ -75,7 +68,7 @@ def stage1(pool, hist, people):
     return out, pd.DataFrame(sel)
 
 
-# ---------------------------------------------------------------- Tahap 2
+# Tahap 2
 def make_s2(cfg, unit):
     leaf = 20 if unit == "window" else 5
     m, kw = cfg["model"], dict(n_jobs=1, random_state=SEED)
@@ -187,7 +180,7 @@ def stage2(df, meta, z, refs_ext, flags, people):
     return pd.concat(rows, ignore_index=True), pd.DataFrame(sel), filt_prob, prm
 
 
-# ---------------------------------------------------------------- End-to-end
+# End-to-end
 def end_to_end(units, flags, filt_prob, prm, people):
     u = units.copy()
     u["flag"] = u.window_id.map(flags).fillna(False).astype(bool)
@@ -202,7 +195,7 @@ def end_to_end(units, flags, filt_prob, prm, people):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------- SHAP
+# SHAP
 def tree_shap(model, kind, X_bg, X):
     rng = np.random.default_rng(SEED)
     bg = X_bg[rng.choice(len(X_bg), size=min(BG_N, len(X_bg)), replace=False)]
@@ -211,6 +204,9 @@ def tree_shap(model, kind, X_bg, X):
                             model_output="probability" if kind in ("xgb", "lgbm") else "raw")
     sv = np.asarray(ex.shap_values(X, check_additivity=False))
     sv = sv[..., 1] if sv.ndim == 3 else sv
+    
+    # Persamaan II-5 (SHAP): skor model = nilai dasar + jumlah kontribusi semua fitur.
+    # err adalah selisih terbesar antara kedua sisi persamaan.
     err = np.abs(sv.sum(1) + float(np.atleast_1d(ex.expected_value)[-1]) - model.predict_proba(X)[:, 1]).max()
     return sv, float(err)
 

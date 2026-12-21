@@ -40,7 +40,9 @@ def calculate_hrv(intervals):
             difference = current["rr_processed_ms"] - previous["rr_processed_ms"]
             squared_differences.append(difference ** 2)
 
+    # Persamaan II-2 (RMSSD): akar rata-rata kuadrat selisih RR yang berurutan.
     rmssd = math.sqrt(mean(squared_differences)) if squared_differences else None
+    # Persamaan II-3 (SDNN): simpangan baku sampel RR, dengan pembagi n - 1.
     sdnn = stdev(rr_values) if len(rr_values) >= 2 else None
     return {
         "rr_count": len(rr_values), "rr_pairs": len(squared_differences),

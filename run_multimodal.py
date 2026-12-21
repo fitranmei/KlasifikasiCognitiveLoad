@@ -1,20 +1,3 @@
-#!/usr/bin/env python3
-"""run_multimodal.py - Master Orchestrator for Multimodal Adaptive IDE Research
-
-Menjalankan Eye Tracking Prototype dan HRV Monitor Prototype secara paralel dan tersinkronisasi
-ke dalam satu sesi eksperimen terpadu untuk mengukur Cognitive Load programmer.
-
-Contoh Penggunaan:
-    # Uji coba sesi standar:
-    python run_multimodal.py --participant P01 --task debug_recursion
-
-    # Membatasi durasi tugas selama 5 menit (300 detik):
-    python run_multimodal.py --participant P01 --task hard_task --duration 300
-
-    # Menentukan alamat BLE sensor spesifik:
-    python run_multimodal.py --name HW9 --address AA:BB:CC:DD:EE:FF
-"""
-
 import argparse
 from datetime import datetime, timedelta, timezone
 import os

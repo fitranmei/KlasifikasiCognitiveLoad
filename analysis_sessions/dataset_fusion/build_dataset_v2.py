@@ -317,6 +317,8 @@ def build_session(directory, config, timestamp_policy=None, *, label_policy=None
                 'hrv_coverage': source['coverage'], 'hrv_rr_count': source['rr_count'], 'hrv_rr_pairs': source['rr_pairs'],
                 'hrv_data_age_seconds': source['data_age_seconds'], 'hrv_usable': usable,
                 'rmssd_ms': rmssd if usable else np.nan, 'sdnn_ms': sdnn if usable else np.nan,
+                
+                # Persamaan II-4 (rasio RMSSD): RMSSD window dibagi RMSSD baseline partisipan yang sama.
                 'rmssd_baseline_ratio': rmssd/metadata['baseline_rmssd_ms'] if usable and metadata['baseline_usable'] else np.nan,
                 **shared.aggregate_eye(eye, start, end, config),
             }

@@ -48,7 +48,7 @@ git clone https://github.com/fitranmei/KlasifikasiCognitiveLoad.git
 ```
 
 ```powershell
-cd KlasifikasiCognitiveLoad/model/app
+cd model/app
 ```
 
 Tanpa Git, pilih **Code > Download ZIP** di halaman GitHub, ekstrak, lalu buka folder `model/app` di terminal.
