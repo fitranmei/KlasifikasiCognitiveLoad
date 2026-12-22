@@ -1,13 +1,3 @@
-"""Perbandingan parameter pohon pada data, fitur, dan pembagian partisipan yang sama.
-
-Bagian:
-  lopo   : ROC-AUC tiap konfigurasi, satu partisipan disisihkan bergantian (17 putaran).
-  sistem : seluruh sistem dua tahap dengan nested LOPO, untuk beberapa jumlah pohon.
-  laporan: tabel dan grafik dari kedua bagian di atas.
-
-Ini analisis sensitivitas SETELAH model akhir ditetapkan. Hasilnya tidak dipakai untuk mengganti model.
-Contoh: python eksperimen.py lopo --dataset FOLDER_DATASET
-"""
 import argparse
 import os
 import pickle

@@ -1,6 +1,3 @@
-# n = jumlah pohon, depth = kedalaman maksimum, leaves = jumlah daun maksimum,
-# leaf = minimum contoh per daun (XGBoost: min_child_weight), mf = proporsi fitur per pemisahan,
-# lr = learning rate, sub/col = proporsi baris/kolom per pohon, lam = regularisasi L2.
 _HUTAN = dict(n=300, leaf=20, mf="sqrt")
 _BOOST = dict(lr=0.05, sub=0.8, col=0.8)
 DASAR = {
